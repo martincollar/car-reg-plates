@@ -23,7 +23,7 @@ CARS = {  # subline, URL, accent, fanned plates (template, serial or file, angle
     "doppler": ("Every plate of every state, with a Download STL button", "martincollar.github.io/car-reg-plates",
                 (233, 178, 60), [("montana", "H-0RN3T", -9), ("florida", "D0PPL3R", 6), ("iowa", "H0R-N3T", -3)], ""),
     "sakura-240": ("Every plate of every city, with a Download STL button",
-                   "martincollar.github.io/car-reg-plates/sakura-240", (108, 194, 143),
+                   "martincollar.github.io/car-reg-plates", (108, 194, 143),
                    [("japan", "japan-vanity-shinagawa33sa-240", -9),
                     ("japan-commercial", "japan-commercial-commercial-yokohama33a-1317", 6),
                     ("japan", "japan-vanity-shinagawa33sa-3939", -3)], "sakura-240-"),

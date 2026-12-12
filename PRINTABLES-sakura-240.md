@@ -14,7 +14,7 @@ DESCRIPTION
 [picture: printables/hero.jpg - 341 plates from 8 Japanese cities]
 Period-correct plates a new Fairlady 240Z could have worn in 1971-73, made for the 3D Sets Sakura 240 (Model 17). They are built on the kit's own licence plate part, so they fit the car as is. Two colours, one filament change.
 [picture: printables/banner.jpg - Preview every plate on the website]
-martincollar.github.io/car-reg-plates/sakura-240/
+martincollar.github.io/car-reg-plates/
 
 WHAT YOU GET
 - 341 plates, 37.5 x 18.75 x 4 mm each
