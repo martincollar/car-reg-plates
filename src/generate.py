@@ -15,9 +15,12 @@ import argparse
 import json
 import random
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plate_engine import load_template  # noqa: E402
 LETTERS = "ABCDEFGHJKLMNPRSTUVWXYZ"   # no I, O, Q: easily confused with 1 and 0
 
 
@@ -27,7 +30,7 @@ def random_serial(fmt, rng):
 
 def write_plate(tpl_name, serial, series, text, name, rng):
     """Write plates/<name>.json and return the name."""
-    tpl = json.loads((ROOT / "templates" / f"{tpl_name}.json").read_text())
+    tpl = load_template(tpl_name)
     slug = re.sub(r"[^A-Za-z0-9]+", "", serial).lower()
     plate = {"name": name or f"{tpl_name}-{slug}", "template": tpl_name, "series": series, "serial": serial}
     text = dict(text)
@@ -65,7 +68,7 @@ def main():
     names = sorted(p.stem for p in (ROOT / "templates").glob("*.json")) if args.template == "all" else [args.template]
     made = []
     for tpl_name in names:
-        tpl = json.loads((ROOT / "templates" / f"{tpl_name}.json").read_text())
+        tpl = load_template(tpl_name)
         for _ in range(1 if args.serial else args.count):
             serial = args.serial or random_serial(tpl["serial_format"], rng)
             text = dict(kv.split("=", 1) for kv in args.set)

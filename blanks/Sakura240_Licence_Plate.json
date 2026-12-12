@@ -1,0 +1,13 @@
+{
+  "stl": "blanks/Sakura240_Licence_Plate.stl",
+  "face_x0": -17.85,
+  "face_y_top": 8.475,
+  "face_width": 35.7,
+  "face_height": 16.95,
+  "face_z": 3.7,
+  "rim_margin": 0.858,
+  "rim_outer": 0.376,
+  "text_top_z": 4.0,
+  "embed": 0.1,
+  "_note": "Made from the Sakura 240 v1.0.4 Details/Licence Plate.stl (copy: Sakura240_Licence_Plate_original.stl): laid face-up, the raised 3D SETS text (to z 4.03) cut out and the face closed flat at 3.7. Same part as the Doppler blank (37.5 x 18.75 mm, rim opening 35.7 x 16.95). It has a rounded shoulder instead of a flat ledge outside the rim, so measure_blank.py gives 0 / -0.487 for the rim; the Doppler blank's drawing values are used instead (they only affect the drawing)."
+}

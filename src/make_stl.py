@@ -99,7 +99,8 @@ def top_view(mesh, face_z, text_z, out_png, background="#D7D4CD", ink="#1E1E1E",
 
 def main():
     plate = json.loads(Path(sys.argv[1]).read_text())
-    template = json.loads((ROOT / "templates" / f"{plate['template']}.json").read_text())
+    from plate_engine import load_template
+    template = load_template(plate["template"])
     blank = json.loads((ROOT / plate.get("blank", "blanks/Licence_Plate.json")).read_text())
     out_dir = ROOT / "output" / plate["name"]
     M = blank["rim_margin"]

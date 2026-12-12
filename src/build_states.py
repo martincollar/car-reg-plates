@@ -41,11 +41,11 @@ from shapely.ops import unary_union
 from svgelements import SVG, Path as SvgPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plate_engine import ROOT, build_svg  # noqa: E402
+from plate_engine import ROOT, build_svg, load_template  # noqa: E402
+from cars import blank_for  # noqa: E402
 from make_stl import path_geometry, extrude  # noqa: E402
 from vanity import preview, sheet  # noqa: E402
 
-BLANK = json.loads((ROOT / "blanks" / "Licence_Plate.json").read_text())
 SPACING = 4.0                                                 # mm between plates on the bed
 BED_MARGIN = 6.0
 REFS = ROOT / "slicer_refs"
@@ -57,16 +57,15 @@ PRUSA_BED = (250.0, 210.0)
 PRUSA_AREA = (BED_MARGIN, BED_MARGIN, 250.0 - BED_MARGIN, 158.0)    # back kept free for the wipe tower
 PRUSA_WIPE_TOWER = (15.0, 165.0)
 
-_blank_mesh = None
+_blank_meshes = {}
 
 
-def blank_mesh():
-    global _blank_mesh
-    if _blank_mesh is None:
-        m = trimesh.load(ROOT / BLANK["stl"])
+def blank_mesh(blank):
+    if blank["stl"] not in _blank_meshes:
+        m = trimesh.load(ROOT / blank["stl"])
         m.merge_vertices()
-        _blank_mesh = m
-    return _blank_mesh
+        _blank_meshes[blank["stl"]] = m
+    return _blank_meshes[blank["stl"]]
 
 
 def slug(serial):
@@ -75,36 +74,105 @@ def slug(serial):
 
 # ---------------------------------------------------------------- plate list
 
+def random_padded(rng, lo=1, hi=9999, avoid=""):
+    """A Japanese number as issued before 1999: any of 1-9999 in turn, so ~90 % have 4 digits (12-34) and
+    the rest keep the grid with dots in the empty cells (.2 40, .. 30, .. .1). Numbers ending in 42 or 49
+    (shi-ni "death", hi-ku "run over") were never issued."""
+    while True:
+        n = rng.randint(lo, hi)
+        if n % 100 not in (42, 49) and not set(str(n)) & set(avoid):
+            break
+    cells = f"{n:4d}".replace(" ", ".")
+    return f"{cells[:2]}-{cells[2:]}" if n >= 1000 else f"{cells[:2]} {cells[2:]}"
+
+
+def template_randoms(tpl, rng):
+    """Random plates from a template's own "random" rules: [(serial, text)]."""
+    spec = tpl["random"]
+    weights = [c["weight"] for c in spec["choices"]]
+    out = []
+    # a choice's "numbers": [lo, hi] limits its serials (Mie rental plates started at 5001)
+    pick = lambda c: {k: rng.choice(v) for k, v in c.items() if k not in ("weight", "_note", "numbers")}
+    # template "avoid_digits": "4" (Japan: shi, "death") keeps those digits out of random numbers
+    number = lambda c: random_padded(rng, *c.get("numbers", (1, 9999)), avoid=tpl.get("avoid_digits", ""))
+    for _ in range(spec["count"]):
+        c = rng.choices(spec["choices"], weights)[0]
+        out.append((number(c), pick(c)))
+    # "min_per": {"office": 20} tops every office up to 20 plates, drawn from that office's own choices
+    for key, n in spec.get("min_per", {}).items():
+        values = dict.fromkeys(v for c in spec["choices"] for v in c[key])
+        for v in values:
+            own = [c for c in spec["choices"] if v in c[key]]
+            own_w = [max(c["weight"], 1e-9) for c in own]
+            while sum(t[key] == v for _, t in out) < n:
+                c = rng.choices(own, own_w)[0]
+                plate = (number(c), pick(c) | {key: v})
+                if plate not in out:   # a repeat would be dropped later and leave the office short
+                    out.append(plate)
+    return out
+
+
+def plate_file(name, tpl, series, serial, text):
+    """File name: <template>-<series>-<serial>, with the template's "file_text" parts (in romaji) first."""
+    parts = [tpl.get("romaji", {}).get(text.get(k, ""), text.get(k, "")) for k in tpl.get("file_text", [])]
+    tag = slug("".join(parts))
+    return f"{name}-{series}-{tag + '-' if tag else ''}{slug(serial)}"
+
+
+def plate_label(tpl, serial, text):
+    """How the plate reads, e.g. 品川 33 さ ・2 40 (templates with a "label" pattern), else the serial."""
+    if "label" not in tpl:
+        return None
+    defaults = {e["id"]: e.get("text", "") for e in tpl["elements"] if "id" in e}
+    return tpl["label"].format(**{**defaults, **text, "serial": serial.replace(".", "・")})
+
+
 def plate_list(name, tpl):
     vanity = json.loads((ROOT / "vanity_plates.json").read_text()).get(name, [])
     randoms = json.loads((ROOT / "random_plates.json").read_text()).get(name, [])
     custom = json.loads((ROOT / "custom_plates.json").read_text())
     personal = custom.get("personal", {}).get(name, [])
     rng = random.Random(name)
+    # "sample": false = no example plate (a template that "extends" another one shares its example)
+    entries = [("sample", tpl["serial_example"], tpl.get("sample_text", {}), None)] if tpl.get("sample", True) else []
+    entries += [("custom", s, {}, None) for s in personal]
+    entries += [(p["series"], p["serial"], p.get("text", {}), p.get("note")) for p in tpl.get("plates", [])]
+    entries += [("vanity", s, {}, None) for s in vanity]
+    if "random" in tpl:
+        series = tpl.get("random_series", "random")   # Japan: "commercial" / "rental" plates
+        entries += [(series, s, t, None) for s, t in template_randoms(tpl, random.Random(name + "-random"))]
+    entries += [("random", s, {}, None) for s in randoms]
     out, seen = [], set()
-    for series, serials in (("sample", [tpl["serial_example"]]), ("custom", personal),
-                            ("vanity", vanity), ("random", randoms)):
-        for s in serials:
-            if s in seen:
-                continue
-            seen.add(s)
-            p = {"series": series, "serial": s, "file": f"{name}-{series}-{slug(s)}"}
-            if "counties" in tpl:
-                p["county"] = tpl["serial_example"] == s and "JEFFERSON" or rng.choice(tpl["counties"])
-            out.append(p)
+    for series, s, text, note in entries:
+        file = plate_file(name, tpl, series, s, text)
+        key = (s, tuple(sorted(text.items())))
+        if key in seen:
+            continue
+        seen.add(key)
+        p = {"series": series, "serial": s, "file": file}
+        if text:
+            p["text"] = text
+        label = plate_label(tpl, s, text)
+        if label:
+            p["label"] = label
+        if note:
+            p["note"] = note
+        if "counties" in tpl:
+            p["county"] = tpl["serial_example"] == s and "JEFFERSON" or rng.choice(tpl["counties"])
+        out.append(p)
     return out
 
 
 def plate_svg(name, tpl, p):
-    plate = {"name": p["file"], "template": name, "serial": p["serial"]}
+    plate = {"name": p["file"], "template": name, "serial": p["serial"], "text": dict(p.get("text", {}))}
     if "county" in p:
-        plate["text"] = {"county": p["county"]}
-    return build_svg(plate, tpl, BLANK)
+        plate["text"]["county"] = p["county"]
+    return build_svg(plate, tpl, blank_for(name))
 
 
 # ---------------------------------------------------------------- mesh
 
-def plate_mesh(svg_text):
+def plate_mesh(svg_text, blank):
     """Blank + raised text, centred on the origin in X/Y, standing on z = 0."""
     tmp = io.StringIO(svg_text)
     doc = SVG.parse(tmp, ppi=25.4)
@@ -116,11 +184,11 @@ def plate_mesh(svg_text):
                 g = g.buffer(float(el.values.get("stroke-width", 0)) / 2, join_style="round", quad_segs=3)
             shapes.append(g)
     text2d = unary_union(shapes).simplify(0.01)
-    M = BLANK["rim_margin"]
+    M = blank["rim_margin"]
     text2d = affinity.scale(text2d, 1, -1, origin=(0, 0))
-    text2d = affinity.translate(text2d, BLANK["face_x0"] - M, BLANK["face_y_top"] + M)
-    text = extrude(text2d, BLANK["face_z"] - BLANK["embed"], BLANK["text_top_z"])
-    mesh = trimesh.util.concatenate([blank_mesh(), text])
+    text2d = affinity.translate(text2d, blank["face_x0"] - M, blank["face_y_top"] + M)
+    text = extrude(text2d, blank["face_z"] - blank["embed"], blank["text_top_z"])
+    mesh = trimesh.util.concatenate([blank_mesh(blank), text])
     lo, hi = mesh.bounds
     mesh.apply_translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
     return mesh
@@ -129,8 +197,8 @@ def plate_mesh(svg_text):
 def work_plate(args):
     """Worker: build one plate's mesh and STL, return arrays for the 3MF."""
     name, p, stl_dir = args
-    tpl = json.loads((ROOT / "templates" / f"{name}.json").read_text())
-    mesh = plate_mesh(plate_svg(name, tpl, p))
+    tpl = load_template(name)
+    mesh = plate_mesh(plate_svg(name, tpl, p), blank_for(name))
     if stl_dir:
         mesh.export(Path(stl_dir) / f"{p['file']}.stl")
     return p["file"], np.asarray(mesh.vertices, dtype=np.float32), np.asarray(mesh.faces, dtype=np.int32)
@@ -154,12 +222,12 @@ def grid(n, area, w, h):
     return pos, per_bed
 
 
-def change_z(layer, first):
+def change_z(layer, first, face_z):
     """Height of the first text layer, checking that the face (z 3.7) ends exactly on a layer."""
-    n = (BLANK["face_z"] - first) / layer
+    n = (face_z - first) / layer
     if abs(n - round(n)) > 1e-6:
-        raise ValueError(f"layers {first}+{layer}*n don't end at the face z {BLANK['face_z']}")
-    return round(BLANK["face_z"] + layer, 3)
+        raise ValueError(f"layers {first}+{layer}*n don't end at the face z {face_z}")
+    return round(face_z + layer, 3)
 
 
 def mesh_xml(oid, verts, faces, uuid=""):
@@ -218,7 +286,7 @@ def write_prusa(path, title, tpl, items, n_beds):
     """items: [(name, verts, faces, bed, x, y)]. One project, one PrusaSlicer bed per group of plates.
     Every plate starts on filament 1 (background); a tool change to filament 2 (ink) at the first text layer."""
     _, layer, first = prusa_settings()
-    z = change_z(layer, first)
+    z = change_z(layer, first, tpl["_face_z"])
     ink = tpl["colors"]["ink"]
     res, build, cfg = [], [], []
     for i, (name, v, f, bed, x, y) in enumerate(items, 1):
@@ -294,7 +362,7 @@ def write_orca(path, title, tpl, items, n_plates):
     printer, process and filament settings from Martin's own P1S project (as 0.4 nozzle), two filaments (background,
     ink) and a filament change to the ink at the first text layer on every plate (automatic with an AMS)."""
     ps, layer, first = orca_settings()
-    z = change_z(layer, first)
+    z = change_z(layer, first, tpl["_face_z"])
     bg, ink = tpl["colors"]["background"], tpl["colors"]["ink"]
     ps["filament_colour"] = [bg, ink]
     if "filament_multi_colour" in ps:
@@ -375,7 +443,8 @@ def write_orca(path, title, tpl, items, n_plates):
 # ---------------------------------------------------------------- main
 
 def build_state(name, args, pool):
-    tpl = json.loads((ROOT / "templates" / f"{name}.json").read_text())
+    tpl = load_template(name)
+    tpl["_face_z"] = blank_for(name)["face_z"]   # the 3MF filament change goes on the first layer above it
     out = ROOT / "output" / "states" / name
     out.mkdir(parents=True, exist_ok=True)
     plates = plate_list(name, tpl)
@@ -383,11 +452,11 @@ def build_state(name, args, pool):
 
     if not args.skip_previews:
         bg, ink = tpl["colors"]["background"], tpl["colors"]["ink"]
-        for kind, series in (("vanity", ("sample", "custom", "vanity")), ("random", ("random",))):
+        for kind, series in (("vanity", ("sample", "custom", "vanity")), ("random", ("random", "commercial", "rental"))):
             chosen = [p for p in plates if p["series"] in series]
             if not chosen:
                 continue
-            items = [(p["serial"] if p["series"] in ("vanity", "random") else f'{p["serial"]}  ({p["series"]})',
+            items = [(p.get("label", p["serial"]) if p["series"] in ("vanity", "random", "commercial", "rental") else f'{p.get("label", p["serial"])}  ({p["series"]})',
                       preview(plate_svg(name, tpl, p), bg, ink, width=300)) for p in chosen]
             sheet(items, f"{tpl['state']} {tpl['year']} - {kind} ({len(chosen)})", out / f"{name}-{kind}.jpg")
 
@@ -396,6 +465,10 @@ def build_state(name, args, pool):
     stl_dir = out / "stl"
     if not args.skip_stl:
         stl_dir.mkdir(exist_ok=True)
+        keep = {f"{p['file']}.stl" for p in plates}
+        for old in stl_dir.glob("*.stl"):   # plates no longer in the list (changed random rules)
+            if old.name not in keep:
+                old.unlink()
     jobs = [(name, p, None if args.skip_stl else str(stl_dir)) for p in plates]
     meshes = list(pool.map(work_plate, jobs, chunksize=4))
 

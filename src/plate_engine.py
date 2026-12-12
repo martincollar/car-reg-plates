@@ -11,10 +11,11 @@ the face height.
 
 Element types
   text    {"id", "text", "font", "cap", "baseline", "x", "anchor": start|middle|end,
-           "width" (spread letters to this width; with "fit": "scale" stretch them instead; "fit": "max" only limits the width), "track" (em), "sx", "skew" (deg), "stem"}
+           "width" (spread letters to this width; with "fit": "scale" stretch them instead, up to "max_sx"; "fit": "max" only limits the width), "track" (em), "sx", "skew" (deg), "stem"}
   serial  {"font", "cap", "baseline", "x0", "x1", "sep": dot|rdot|dash|cross|none,
-           "track", "skew", "stem", "min_sx", "max_sx"}
+           "track", "skew", "stem", "min_sx", "max_sx", "pad_dot" (radius, of cap)}
           The plate's serial string uses "-" for the state's separator and " " for a gap.
+          A "." is an empty digit cell drawn as a centred dot, as on Japanese plates (".2 40").
           A prefix written "1/A " is stacked (1 over A) in a column left of the serial, as on
           Idaho and Utah plates; place it with "stack": {"x", "cap", "baselines": [top, bottom],
           "font", "sx", "stem"} and give "x0_plain" for where the serial starts without one.
@@ -112,6 +113,30 @@ def ink_width(font, text, cap_mm, sx, track_units):
     return (xmax - xmin) * sx * s
 
 
+PAD = "."   # in a serial: an empty digit cell shown as a centred dot (Japanese "・2 40")
+
+
+def draw_cells(font, text, cap_mm, baseline, x_left, sx, track_units, skew_deg=0.0, dot=0.11):
+    """Like draw_run, but each PAD character takes a "0" cell and is drawn as a round dot."""
+    if PAD not in text:
+        return draw_run(font, text, cap_mm, baseline, x_left, sx, track_units, skew_deg)
+    laid = text.replace(PAD, "0")
+    s = cap_mm / font.cap
+    pos, xmin, xmax = run_layout(font, laid, track_units)
+    zero = font.bounds("0")
+    shear = math.tan(math.radians(skew_deg)) * s
+    pen = SVGPathPen(font.gs)
+    dots = ""
+    for ch, (g, gx) in zip(text, pos):
+        x = x_left + (gx - xmin) * sx * s
+        if ch == PAD:
+            cx = x + (zero[0] + zero[2]) / 2 * sx * s
+            dots += circle(cx + math.tan(math.radians(skew_deg)) * 0.5 * cap_mm, baseline - 0.5 * cap_mm, dot * cap_mm)
+        else:
+            font.gs[g].draw(TransformPen(pen, (sx * s, 0, shear, -s, x, baseline)))
+    return pen.getCommands() + dots, (xmax - xmin) * sx * s
+
+
 def emboldening(font, cap_mm, stem):
     """Outline stroke (mm) that brings the font's stem up to `stem` x cap height."""
     if not stem:
@@ -179,7 +204,7 @@ def render_text(el, W, H):
         tight = ink_width(font, text, glyph_cap, sx, track)
         n = max(1, len(text) - 1)
         if el.get("fit") == "scale":
-            sx *= target / tight
+            sx = min(sx * target / tight, el.get("max_sx", math.inf))  # a lone kanji is not stretched over the whole width
         elif el.get("fit") == "max" and tight <= target:
             pass  # short text keeps its natural spacing
         elif tight <= target:
@@ -255,7 +280,7 @@ def render_serial(el, serial, W, H):
         gap_w = el.get("gap", 0.35) * cap
         joint_w = {"sep": gap_w, "gap": gap_w} if sep == "none" else {"sep": sep_w + 2 * sep_pad, "gap": gap_w}
         fixed = sum(joint_w[j] for j in joints) + stroke * len(groups)
-        natural = sum(ink_width(font, g, glyph_cap, 1.0, track) for g in groups)
+        natural = sum(ink_width(font, g.replace(PAD, "0"), glyph_cap, 1.0, track) for g in groups)
         avail = (el["x1"] - el["x0"]) * W - math.tan(math.radians(skew)) * cap
         needed = natural * el.get("min_sx", 0.6) + fixed
         if needed <= avail:
@@ -271,7 +296,7 @@ def render_serial(el, serial, W, H):
     else:
         joint_w = {"sep": sep_w + 2 * sep_pad, "gap": gap_w}
     fixed = sum(joint_w[j] for j in joints) + stroke * len(groups)
-    natural = sum(ink_width(font, g, glyph_cap, 1.0, track) for g in groups)
+    natural = sum(ink_width(font, g.replace(PAD, "0"), glyph_cap, 1.0, track) for g in groups)
     avail = (el["x1"] - el["x0"]) * W - math.tan(math.radians(skew)) * cap  # italic tops lean right
     sx = (avail - fixed) / natural
     sx = max(el.get("min_sx", 0.6), min(el.get("max_sx", 1.25), sx))
@@ -280,7 +305,7 @@ def render_serial(el, serial, W, H):
 
     d_text, d_sep = "", ""
     for i, g in enumerate(groups):
-        d, w = draw_run(font, g, glyph_cap, base - stroke / 2, x + stroke / 2, sx, track, skew)
+        d, w = draw_cells(font, g, glyph_cap, base - stroke / 2, x + stroke / 2, sx, track, skew, el.get("pad_dot", 0.11))
         d_text += d
         x += w + stroke
         if i < len(joints):
@@ -379,10 +404,18 @@ MT_OUTLINE = [
 
 # ---------------------------------------------------------------- plate
 
+def load_template(name):
+    """templates/<name>.json; a template with "extends": "<other>" starts from that one and replaces
+    its top-level keys (Japan commercial plates: the same layout in other colours and kana)."""
+    tpl = json.loads((ROOT / "templates" / f"{name}.json").read_text())
+    if "extends" in tpl:
+        tpl = load_template(tpl.pop("extends")) | tpl
+    return tpl
+
+
 def load_plate(plate_path):
     plate = json.loads(Path(plate_path).read_text())
-    template = json.loads((ROOT / "templates" / f"{plate['template']}.json").read_text())
-    return plate, template
+    return plate, load_template(plate["template"])
 
 
 def build_svg(plate, template, blank):

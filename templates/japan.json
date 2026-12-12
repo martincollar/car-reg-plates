@@ -1,0 +1,458 @@
+{
+  "state": "Japan",
+  "year": 1972,
+  "photo": "https://kurukura.jp/gallery/27815-20231120-50/",
+  "notes": "Tokyo private car, 1970-73 two-digit series. Fairlady 240Z (2.4 L, class 3): 品川 33 さ from 11 May 1970, す from 20 Dec 1972. Fairlady Z (2.0 L, class 5): 品川 55 from 11 May 1970, 56 from 28 Mar 1973. Dates: nplate.cloudfree.jp/list/2keta/33a.html and 55a.html. Layout measured from a 品川 51 む 40-65 plate. In a serial, '.' is an empty cell shown as a dot: 240 is '.2 40'.",
+  "colors": {
+    "background": "#F1F0E9",
+    "ink": "#1F4A33"
+  },
+  "serial_format": "99-99",
+  "serial_example": "40-65",
+  "elements": [
+    {
+      "type": "text",
+      "id": "office",
+      "text": "品川",
+      "font": "ZenKakuGothicNew-Medium-plate.ttf",
+      "cap": 0.25,
+      "baseline": 0.31,
+      "x": 0.338,
+      "anchor": "middle",
+      "width": 0.225,
+      "fit": "scale",
+      "stem": 0.12,
+      "max_sx": 1.0
+    },
+    {
+      "type": "text",
+      "id": "class",
+      "text": "33",
+      "font": "ZenKakuGothicNew-Medium-plate.ttf",
+      "cap": 0.3,
+      "baseline": 0.31,
+      "x": 0.645,
+      "anchor": "middle",
+      "width": 0.16,
+      "fit": "max",
+      "sx": 0.6,
+      "track": 0.25,
+      "stem": 0.09
+    },
+    {
+      "type": "text",
+      "id": "kana",
+      "text": "さ",
+      "font": "KleeOne-SemiBold-plate.ttf",
+      "cap": 0.28,
+      "baseline": 0.83,
+      "x": 0.12,
+      "anchor": "middle",
+      "stem": 0.2
+    },
+    {
+      "type": "serial",
+      "id": "serial",
+      "font": "ZenKakuGothicNew-Bold-plate.ttf",
+      "cap": 0.527,
+      "baseline": 0.938,
+      "x0": 0.213,
+      "x1": 0.96,
+      "sep": "dash",
+      "sep_pad": 0.16,
+      "gap": 0.53,
+      "track": 0.12,
+      "stem": 0.19,
+      "min_sx": 0.82,
+      "max_sx": 0.82,
+      "pad_dot": 0.075
+    }
+  ],
+  "label": "{office} {class} {kana} {serial}",
+  "file_text": [
+    "office",
+    "class",
+    "kana"
+  ],
+  "romaji": {
+    "品川": "shinagawa",
+    "足立": "adachi",
+    "練馬": "nerima",
+    "多摩": "tama",
+    "横浜": "yokohama",
+    "さ": "sa",
+    "す": "su",
+    "せ": "se",
+    "そ": "so",
+    "た": "ta",
+    "ち": "chi",
+    "つ": "tsu",
+    "て": "te",
+    "と": "to",
+    "な": "na",
+    "に": "ni",
+    "ぬ": "nu",
+    "ね": "ne",
+    "の": "no",
+    "は": "ha",
+    "ひ": "hi",
+    "ふ": "fu",
+    "ほ": "ho",
+    "ま": "ma",
+    "み": "mi",
+    "む": "mu",
+    "め": "me",
+    "も": "mo",
+    "や": "ya",
+    "ゆ": "yu",
+    "ら": "ra",
+    "り": "ri",
+    "る": "ru",
+    "れ": "re",
+    "ろ": "ro",
+    "名古屋": "nagoya",
+    "三": "mie",
+    "岐": "gifu",
+    "あ": "a",
+    "い": "i",
+    "う": "u",
+    "え": "e",
+    "わ": "wa"
+  },
+  "sample_text": {
+    "office": "品川",
+    "class": "51",
+    "kana": "む"
+  },
+  "plates": [
+    {
+      "series": "vanity",
+      "serial": ".2 40",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "Fairlady 240Z, Tokyo, Nov 1971 – Dec 1972"
+    },
+    {
+      "series": "vanity",
+      "serial": ".2 40",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "す"
+      },
+      "note": "Fairlady 240Z, Tokyo, from Dec 1972"
+    },
+    {
+      "series": "vanity",
+      "serial": ".2 40",
+      "text": {
+        "office": "横浜",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "Fairlady 240Z, Yokohama, Nissan's home city"
+    },
+    {
+      "series": "vanity",
+      "serial": ".2 40",
+      "text": {
+        "office": "練馬",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "Fairlady 240Z, Nerima office, Tokyo"
+    },
+    {
+      "series": "vanity",
+      "serial": ".2 40",
+      "text": {
+        "office": "足立",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "Fairlady 240Z, Adachi office, Tokyo"
+    },
+    {
+      "series": "vanity",
+      "serial": ".2 40",
+      "text": {
+        "office": "多摩",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "Fairlady 240Z, Tama office, Tokyo"
+    },
+    {
+      "series": "vanity",
+      "serial": ".2 40",
+      "text": {
+        "office": "名古屋",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "Fairlady 240Z, Nagoya, 1971–73"
+    },
+    {
+      "series": "vanity",
+      "serial": "19-71",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "1971, the year the Fairlady 240Z came out"
+    },
+    {
+      "series": "vanity",
+      "serial": ".4 32",
+      "text": {
+        "office": "品川",
+        "class": "55",
+        "kana": "さ"
+      },
+      "note": "Fairlady Z432 (2.0 L twin-cam, class 5)"
+    },
+    {
+      "series": "vanity",
+      "serial": ".4 32",
+      "text": {
+        "office": "横浜",
+        "class": "55",
+        "kana": "さ"
+      },
+      "note": "Fairlady Z432, Yokohama"
+    },
+    {
+      "series": "vanity",
+      "serial": ".. 30",
+      "text": {
+        "office": "品川",
+        "class": "55",
+        "kana": "さ"
+      },
+      "note": "S30, the first Fairlady Z"
+    },
+    {
+      "series": "vanity",
+      "serial": "19-69",
+      "text": {
+        "office": "品川",
+        "class": "51",
+        "kana": "さ"
+      },
+      "note": "1969, the Fairlady Z's launch year (Tokyo 51 series)"
+    },
+    {
+      "series": "vanity",
+      "serial": ".. .1",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "The very first 品川 33 plate, May 1970"
+    },
+    {
+      "series": "vanity",
+      "serial": "24-02",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "240Z (the Z read as a 2)"
+    },
+    {
+      "series": "vanity",
+      "serial": "24-07",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "240 Z (the 7 read as a Z)"
+    },
+    {
+      "series": "vanity",
+      "serial": "24-06",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "240G, the long-nose 240Z-G sold only in Japan, 1971–73"
+    },
+    {
+      "series": "vanity",
+      "serial": "23-93",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "2393 cc, the 240Z's engine size"
+    },
+    {
+      "series": "vanity",
+      "serial": "19-73",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "1973, last year of the Japanese 240Z"
+    },
+    {
+      "series": "vanity",
+      "serial": "39-39",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "サクサク saku-saku (3 = sa, 9 = ku): a Sakura pun"
+    },
+    {
+      "series": "vanity",
+      "serial": "17-24",
+      "text": {
+        "office": "品川",
+        "class": "33",
+        "kana": "さ"
+      },
+      "note": "3D Sets Model 17, Sakura 240"
+    }
+  ],
+  "random": {
+    "_note": "Fairlady 240Z (2.4 L, so class 3) registered in Tokyo while it was sold, Nov 1971 - Sep 1973. Class 3 was always 33 then (34 only from 1990), so the class is fixed. Kana = the one each office was handing out: Shinagawa 33 sa until 20 Dec 1972, su after; the other offices were still on sa. Offices weighted by registrations. 2.0 L Fairlady Z plates (class 55) are only in the vanity list. Sources: nplate.cloudfree.jp/list/2keta/33.html, 33a.html, 55a.html. Added (nplate.cloudfree.jp 2keta/33a notes 71, 77, 81): 名古屋33 さ, 三33 さ (Mie, one-kanji name until 1987) and 岐33 に (Gifu, started at に), all from 1970-09-14; さ/に assumed to last through 1973 at these smaller offices. Other cities (横浜, 大阪, 神戸, 福岡, 札) left out: no date found for when they moved from class 3 to 33. Every office is topped up to 20 random plates (min_per). 横浜33 さ is used only for that top-up: the date Yokohama moved from class 3 to 33 was not found, so 33 さ there is a likely guess, not documented.",
+    "count": 30,
+    "choices": [
+      {
+        "weight": 17,
+        "office": [
+          "品川"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "さ"
+        ]
+      },
+      {
+        "weight": 11,
+        "office": [
+          "品川"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "す"
+        ]
+      },
+      {
+        "weight": 18,
+        "office": [
+          "練馬"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "さ"
+        ]
+      },
+      {
+        "weight": 18,
+        "office": [
+          "多摩"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "さ"
+        ]
+      },
+      {
+        "weight": 16,
+        "office": [
+          "足立"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "さ"
+        ]
+      },
+      {
+        "weight": 14,
+        "office": [
+          "名古屋"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "さ"
+        ]
+      },
+      {
+        "weight": 4,
+        "office": [
+          "三"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "さ"
+        ]
+      },
+      {
+        "weight": 4,
+        "office": [
+          "岐"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "に"
+        ]
+      },
+      {
+        "weight": 0,
+        "office": [
+          "横浜"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "さ"
+        ]
+      }
+    ],
+    "min_per": {
+      "office": 20
+    }
+  },
+  "region_by": "office",
+  "regions": {
+    "品川": "Shinagawa, Tokyo 品川",
+    "横浜": "Yokohama 横浜",
+    "足立": "Adachi, Tokyo 足立",
+    "練馬": "Nerima, Tokyo 練馬",
+    "多摩": "Tama, Tokyo 多摩",
+    "名古屋": "Nagoya 名古屋",
+    "三": "Mie 三",
+    "岐": "Gifu 岐"
+  },
+  "avoid_digits": "4"
+}

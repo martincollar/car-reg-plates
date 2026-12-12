@@ -1,0 +1,117 @@
+{
+  "extends": "japan",
+  "state": "Japan (commercial)",
+  "region_group": "japan",
+  "sample": false,
+  "plates": [],
+  "random_series": "commercial",
+  "colors": {
+    "background": "#1F4A33",
+    "ink": "#F1F0E9"
+  },
+  "notes": "Commercial (事業用) class 33 plates: hire cars and taxis of the larger class, green plate with white characters. Kana あ at every office but 三 (い) and 岐 (う), the first kana each office used for 33 commercial plates. Source: nplate.cloudfree.jp/list/2keta/33g.html (事業用) and 33r.html (貸渡用).",
+  "random": {
+    "count": 0,
+    "min_per": {
+      "office": 10
+    },
+    "choices": [
+      {
+        "weight": 1,
+        "office": [
+          "品川"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "あ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "練馬"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "あ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "足立"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "あ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "多摩"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "あ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "横浜"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "あ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "名古屋"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "あ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "三"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "い"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "岐"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "う"
+        ]
+      }
+    ]
+  }
+}

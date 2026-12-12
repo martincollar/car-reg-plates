@@ -1,0 +1,882 @@
+[
+ {
+  "series": "rental",
+  "serial": "23-86",
+  "file": "japan-rental-rental-shinagawa33wa-2386",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 23-86"
+ },
+ {
+  "series": "rental",
+  "serial": "57-97",
+  "file": "japan-rental-rental-shinagawa33wa-5797",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 57-97"
+ },
+ {
+  "series": "rental",
+  "serial": "59-22",
+  "file": "japan-rental-rental-shinagawa33wa-5922",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 59-22"
+ },
+ {
+  "series": "rental",
+  "serial": ".9 72",
+  "file": "japan-rental-rental-shinagawa33wa-972",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f \u30fb9 72"
+ },
+ {
+  "series": "rental",
+  "serial": "16-17",
+  "file": "japan-rental-rental-shinagawa33wa-1617",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 16-17"
+ },
+ {
+  "series": "rental",
+  "serial": "31-72",
+  "file": "japan-rental-rental-shinagawa33wa-3172",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 31-72"
+ },
+ {
+  "series": "rental",
+  "serial": "73-82",
+  "file": "japan-rental-rental-shinagawa33wa-7382",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 73-82"
+ },
+ {
+  "series": "rental",
+  "serial": ".9 26",
+  "file": "japan-rental-rental-shinagawa33wa-926",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f \u30fb9 26"
+ },
+ {
+  "series": "rental",
+  "serial": "20-06",
+  "file": "japan-rental-rental-shinagawa33wa-2006",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 20-06"
+ },
+ {
+  "series": "rental",
+  "serial": "52-95",
+  "file": "japan-rental-rental-shinagawa33wa-5295",
+  "text": {
+   "office": "\u54c1\u5ddd",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u54c1\u5ddd 33 \u308f 52-95"
+ },
+ {
+  "series": "rental",
+  "serial": ".2 26",
+  "file": "japan-rental-rental-nerima33wa-226",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f \u30fb2 26"
+ },
+ {
+  "series": "rental",
+  "serial": "37-06",
+  "file": "japan-rental-rental-nerima33wa-3706",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 37-06"
+ },
+ {
+  "series": "rental",
+  "serial": "79-70",
+  "file": "japan-rental-rental-nerima33wa-7970",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 79-70"
+ },
+ {
+  "series": "rental",
+  "serial": "83-62",
+  "file": "japan-rental-rental-nerima33wa-8362",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 83-62"
+ },
+ {
+  "series": "rental",
+  "serial": "96-31",
+  "file": "japan-rental-rental-nerima33wa-9631",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 96-31"
+ },
+ {
+  "series": "rental",
+  "serial": "58-66",
+  "file": "japan-rental-rental-nerima33wa-5866",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 58-66"
+ },
+ {
+  "series": "rental",
+  "serial": "30-98",
+  "file": "japan-rental-rental-nerima33wa-3098",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 30-98"
+ },
+ {
+  "series": "rental",
+  "serial": "13-73",
+  "file": "japan-rental-rental-nerima33wa-1373",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 13-73"
+ },
+ {
+  "series": "rental",
+  "serial": "22-35",
+  "file": "japan-rental-rental-nerima33wa-2235",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 22-35"
+ },
+ {
+  "series": "rental",
+  "serial": "76-55",
+  "file": "japan-rental-rental-nerima33wa-7655",
+  "text": {
+   "office": "\u7df4\u99ac",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u7df4\u99ac 33 \u308f 76-55"
+ },
+ {
+  "series": "rental",
+  "serial": "96-22",
+  "file": "japan-rental-rental-adachi33wa-9622",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 96-22"
+ },
+ {
+  "series": "rental",
+  "serial": "32-76",
+  "file": "japan-rental-rental-adachi33wa-3276",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 32-76"
+ },
+ {
+  "series": "rental",
+  "serial": "82-96",
+  "file": "japan-rental-rental-adachi33wa-8296",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 82-96"
+ },
+ {
+  "series": "rental",
+  "serial": "33-75",
+  "file": "japan-rental-rental-adachi33wa-3375",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 33-75"
+ },
+ {
+  "series": "rental",
+  "serial": "63-96",
+  "file": "japan-rental-rental-adachi33wa-6396",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 63-96"
+ },
+ {
+  "series": "rental",
+  "serial": "28-35",
+  "file": "japan-rental-rental-adachi33wa-2835",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 28-35"
+ },
+ {
+  "series": "rental",
+  "serial": ".7 30",
+  "file": "japan-rental-rental-adachi33wa-730",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f \u30fb7 30"
+ },
+ {
+  "series": "rental",
+  "serial": "82-99",
+  "file": "japan-rental-rental-adachi33wa-8299",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 82-99"
+ },
+ {
+  "series": "rental",
+  "serial": "28-17",
+  "file": "japan-rental-rental-adachi33wa-2817",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 28-17"
+ },
+ {
+  "series": "rental",
+  "serial": "86-30",
+  "file": "japan-rental-rental-adachi33wa-8630",
+  "text": {
+   "office": "\u8db3\u7acb",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u8db3\u7acb 33 \u308f 86-30"
+ },
+ {
+  "series": "rental",
+  "serial": "63-31",
+  "file": "japan-rental-rental-tama33wa-6331",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 63-31"
+ },
+ {
+  "series": "rental",
+  "serial": "23-05",
+  "file": "japan-rental-rental-tama33wa-2305",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 23-05"
+ },
+ {
+  "series": "rental",
+  "serial": "63-38",
+  "file": "japan-rental-rental-tama33wa-6338",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 63-38"
+ },
+ {
+  "series": "rental",
+  "serial": "59-35",
+  "file": "japan-rental-rental-tama33wa-5935",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 59-35"
+ },
+ {
+  "series": "rental",
+  "serial": ".. 73",
+  "file": "japan-rental-rental-tama33wa-73",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f \u30fb\u30fb 73"
+ },
+ {
+  "series": "rental",
+  "serial": ".3 63",
+  "file": "japan-rental-rental-tama33wa-363",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f \u30fb3 63"
+ },
+ {
+  "series": "rental",
+  "serial": "90-02",
+  "file": "japan-rental-rental-tama33wa-9002",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 90-02"
+ },
+ {
+  "series": "rental",
+  "serial": "82-97",
+  "file": "japan-rental-rental-tama33wa-8297",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 82-97"
+ },
+ {
+  "series": "rental",
+  "serial": "19-08",
+  "file": "japan-rental-rental-tama33wa-1908",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 19-08"
+ },
+ {
+  "series": "rental",
+  "serial": "83-65",
+  "file": "japan-rental-rental-tama33wa-8365",
+  "text": {
+   "office": "\u591a\u6469",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u591a\u6469 33 \u308f 83-65"
+ },
+ {
+  "series": "rental",
+  "serial": "76-70",
+  "file": "japan-rental-rental-yokohama33wa-7670",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 76-70"
+ },
+ {
+  "series": "rental",
+  "serial": "72-31",
+  "file": "japan-rental-rental-yokohama33wa-7231",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 72-31"
+ },
+ {
+  "series": "rental",
+  "serial": "26-59",
+  "file": "japan-rental-rental-yokohama33wa-2659",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 26-59"
+ },
+ {
+  "series": "rental",
+  "serial": "98-53",
+  "file": "japan-rental-rental-yokohama33wa-9853",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 98-53"
+ },
+ {
+  "series": "rental",
+  "serial": "22-11",
+  "file": "japan-rental-rental-yokohama33wa-2211",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 22-11"
+ },
+ {
+  "series": "rental",
+  "serial": "26-70",
+  "file": "japan-rental-rental-yokohama33wa-2670",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 26-70"
+ },
+ {
+  "series": "rental",
+  "serial": "32-85",
+  "file": "japan-rental-rental-yokohama33wa-3285",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 32-85"
+ },
+ {
+  "series": "rental",
+  "serial": "85-39",
+  "file": "japan-rental-rental-yokohama33wa-8539",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 85-39"
+ },
+ {
+  "series": "rental",
+  "serial": "36-19",
+  "file": "japan-rental-rental-yokohama33wa-3619",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 36-19"
+ },
+ {
+  "series": "rental",
+  "serial": "83-26",
+  "file": "japan-rental-rental-yokohama33wa-8326",
+  "text": {
+   "office": "\u6a2a\u6d5c",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u6a2a\u6d5c 33 \u308f 83-26"
+ },
+ {
+  "series": "rental",
+  "serial": ".2 66",
+  "file": "japan-rental-rental-nagoya33wa-266",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f \u30fb2 66"
+ },
+ {
+  "series": "rental",
+  "serial": "22-10",
+  "file": "japan-rental-rental-nagoya33wa-2210",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 22-10"
+ },
+ {
+  "series": "rental",
+  "serial": "10-88",
+  "file": "japan-rental-rental-nagoya33wa-1088",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 10-88"
+ },
+ {
+  "series": "rental",
+  "serial": ".. .2",
+  "file": "japan-rental-rental-nagoya33wa-2",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f \u30fb\u30fb \u30fb2"
+ },
+ {
+  "series": "rental",
+  "serial": "69-96",
+  "file": "japan-rental-rental-nagoya33wa-6996",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 69-96"
+ },
+ {
+  "series": "rental",
+  "serial": "12-01",
+  "file": "japan-rental-rental-nagoya33wa-1201",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 12-01"
+ },
+ {
+  "series": "rental",
+  "serial": "31-83",
+  "file": "japan-rental-rental-nagoya33wa-3183",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 31-83"
+ },
+ {
+  "series": "rental",
+  "serial": "72-96",
+  "file": "japan-rental-rental-nagoya33wa-7296",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 72-96"
+ },
+ {
+  "series": "rental",
+  "serial": "97-13",
+  "file": "japan-rental-rental-nagoya33wa-9713",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 97-13"
+ },
+ {
+  "series": "rental",
+  "serial": "38-37",
+  "file": "japan-rental-rental-nagoya33wa-3837",
+  "text": {
+   "office": "\u540d\u53e4\u5c4b",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u540d\u53e4\u5c4b 33 \u308f 38-37"
+ },
+ {
+  "series": "rental",
+  "serial": "83-19",
+  "file": "japan-rental-rental-mie33wa-8319",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 83-19"
+ },
+ {
+  "series": "rental",
+  "serial": "98-58",
+  "file": "japan-rental-rental-mie33wa-9858",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 98-58"
+ },
+ {
+  "series": "rental",
+  "serial": "65-82",
+  "file": "japan-rental-rental-mie33wa-6582",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 65-82"
+ },
+ {
+  "series": "rental",
+  "serial": "90-70",
+  "file": "japan-rental-rental-mie33wa-9070",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 90-70"
+ },
+ {
+  "series": "rental",
+  "serial": "93-68",
+  "file": "japan-rental-rental-mie33wa-9368",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 93-68"
+ },
+ {
+  "series": "rental",
+  "serial": "98-77",
+  "file": "japan-rental-rental-mie33wa-9877",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 98-77"
+ },
+ {
+  "series": "rental",
+  "serial": "92-13",
+  "file": "japan-rental-rental-mie33wa-9213",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 92-13"
+ },
+ {
+  "series": "rental",
+  "serial": "51-81",
+  "file": "japan-rental-rental-mie33wa-5181",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 51-81"
+ },
+ {
+  "series": "rental",
+  "serial": "76-16",
+  "file": "japan-rental-rental-mie33wa-7616",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 76-16"
+ },
+ {
+  "series": "rental",
+  "serial": "71-30",
+  "file": "japan-rental-rental-mie33wa-7130",
+  "text": {
+   "office": "\u4e09",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u4e09 33 \u308f 71-30"
+ },
+ {
+  "series": "rental",
+  "serial": "56-85",
+  "file": "japan-rental-rental-gifu33wa-5685",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 56-85"
+ },
+ {
+  "series": "rental",
+  "serial": "35-09",
+  "file": "japan-rental-rental-gifu33wa-3509",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 35-09"
+ },
+ {
+  "series": "rental",
+  "serial": "61-81",
+  "file": "japan-rental-rental-gifu33wa-6181",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 61-81"
+ },
+ {
+  "series": "rental",
+  "serial": "15-03",
+  "file": "japan-rental-rental-gifu33wa-1503",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 15-03"
+ },
+ {
+  "series": "rental",
+  "serial": ".5 29",
+  "file": "japan-rental-rental-gifu33wa-529",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f \u30fb5 29"
+ },
+ {
+  "series": "rental",
+  "serial": ".9 77",
+  "file": "japan-rental-rental-gifu33wa-977",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f \u30fb9 77"
+ },
+ {
+  "series": "rental",
+  "serial": "10-09",
+  "file": "japan-rental-rental-gifu33wa-1009",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 10-09"
+ },
+ {
+  "series": "rental",
+  "serial": "20-87",
+  "file": "japan-rental-rental-gifu33wa-2087",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 20-87"
+ },
+ {
+  "series": "rental",
+  "serial": "27-01",
+  "file": "japan-rental-rental-gifu33wa-2701",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 27-01"
+ },
+ {
+  "series": "rental",
+  "serial": "15-83",
+  "file": "japan-rental-rental-gifu33wa-1583",
+  "text": {
+   "office": "\u5c90",
+   "class": "33",
+   "kana": "\u308f"
+  },
+  "label": "\u5c90 33 \u308f 15-83"
+ }
+]

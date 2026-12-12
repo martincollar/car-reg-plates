@@ -1,0 +1,117 @@
+{
+  "extends": "japan",
+  "state": "Japan (rental)",
+  "region_group": "japan",
+  "sample": false,
+  "plates": [],
+  "random_series": "rental",
+  "notes": "Rental (貸渡用) class 33 plates: わ, private colours (white plate, green characters). Mie (三) rental numbers started at 5001. Source: nplate.cloudfree.jp/list/2keta/33g.html (事業用) and 33r.html (貸渡用).",
+  "random": {
+    "count": 0,
+    "min_per": {
+      "office": 10
+    },
+    "choices": [
+      {
+        "weight": 1,
+        "office": [
+          "品川"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "練馬"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "足立"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "多摩"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "横浜"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "名古屋"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "三"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ],
+        "numbers": [
+          5001,
+          9999
+        ]
+      },
+      {
+        "weight": 1,
+        "office": [
+          "岐"
+        ],
+        "class": [
+          "33"
+        ],
+        "kana": [
+          "わ"
+        ]
+      }
+    ]
+  }
+}

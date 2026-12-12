@@ -1,5 +1,6 @@
 """Banner for the Printables description that points to the plate picker website:
-output/previews/browse-link-banner.png and .jpg
+output/previews/browse-link-banner.png and .jpg            (Doppler)
+output/previews/<car>-browse-link-banner.png and .jpg      (python src/link_banner.py --car sakura-240)
 
 Printables images are not clickable, so the arrow points down at the text link that goes
 right under the image. Edit the constants below to change the wording or the plates.
@@ -16,11 +17,17 @@ from sticker_bomb import find_plate, sticker  # noqa: E402
 
 SIZE = (1600, 640)
 BG_TOP, BG_BOTTOM = (255, 255, 255), (255, 255, 255)
-TEXT, MUTED, ACCENT, ARROW = (30, 30, 34), (105, 103, 98), (233, 178, 60), (30, 30, 34)
+TEXT, MUTED, ARROW = (30, 30, 34), (105, 103, 98), (30, 30, 34)
 HEADLINE = ["You can use this website", "to preview all."]
-SUBLINE = "Every plate of every state, with a Download STL button"
-URL = "martincollar.github.io/car-reg-plates"
-PLATES = [("montana", "H-0RN3T", -9), ("florida", "D0PPL3R", 6), ("iowa", "H0R-N3T", -3)]
+CARS = {  # subline, URL, accent, fanned plates (template, serial or file, angle), file prefix
+    "doppler": ("Every plate of every state, with a Download STL button", "martincollar.github.io/car-reg-plates",
+                (233, 178, 60), [("montana", "H-0RN3T", -9), ("florida", "D0PPL3R", 6), ("iowa", "H0R-N3T", -3)], ""),
+    "sakura-240": ("Every plate of every city, with a Download STL button",
+                   "martincollar.github.io/car-reg-plates/sakura-240", (108, 194, 143),
+                   [("japan", "japan-vanity-shinagawa33sa-240", -9),
+                    ("japan-commercial", "japan-commercial-commercial-yokohama33a-1317", 6),
+                    ("japan", "japan-vanity-shinagawa33sa-3939", -3)], "sakura-240-"),
+}
 PLATE_W = 400
 FONT = ROOT / "fonts" / "Saira-SemiBold.ttf"
 
@@ -59,6 +66,8 @@ def arrow(d, pts, width, head, color):
 
 
 def main():
+    car = sys.argv[sys.argv.index("--car") + 1] if "--car" in sys.argv else "doppler"
+    SUBLINE, URL, ACCENT, PLATES, prefix = CARS[car]
     canvas = gradient(SIZE, BG_TOP, BG_BOTTOM)
     d = ImageDraw.Draw(canvas)
 
@@ -73,7 +82,10 @@ def main():
     x = 90
     f_head = ImageFont.truetype(str(FONT), 68)
     f_sub = ImageFont.truetype(str(FONT), 30)
-    f_url = ImageFont.truetype(str(FONT), 40)
+    size = 40   # shrink a long URL so the pill stays clear of the plates
+    while ImageFont.truetype(str(FONT), size).getlength(URL) + 70 > 860:
+        size -= 1
+    f_url = ImageFont.truetype(str(FONT), size)
     y = 90
     for line in HEADLINE:
         d.text((x, y), line, fill=TEXT, font=f_head)
@@ -94,9 +106,9 @@ def main():
 
     out = ROOT / "output" / "previews"
     out.mkdir(parents=True, exist_ok=True)
-    canvas.save(out / "browse-link-banner.png")
-    canvas.convert("RGB").save(out / "browse-link-banner.jpg", quality=92)
-    print(f"wrote {out / 'browse-link-banner'}.png and .jpg")
+    canvas.save(out / f"{prefix}browse-link-banner.png")
+    canvas.convert("RGB").save(out / f"{prefix}browse-link-banner.jpg", quality=92)
+    print(f"wrote {out / (prefix + 'browse-link-banner')}.png and .jpg")
 
 
 if __name__ == "__main__":

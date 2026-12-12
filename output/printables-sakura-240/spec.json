@@ -1,0 +1,110 @@
+{
+ "title": "1970s Japanese License Plates - 8 Cities, 341 Plates",
+ "summary": "Miniature 1970s Japanese plates for the 3D Sets Sakura 240. Private, commercial and rental. Two colours.",
+ "images": {
+  "hero": [
+   "/Users/mkolar/Projects/Printed-reg-plates/.claude/worktrees/nifty-merkle-1a8c53/output/previews/sakura-240-sticker-bomb-printables-4x3.jpg",
+   "341 plates from 8 Japanese cities"
+  ],
+  "banner": [
+   "/Users/mkolar/Projects/Printed-reg-plates/.claude/worktrees/nifty-merkle-1a8c53/output/previews/sakura-240-browse-link-banner.jpg",
+   "Preview every plate on the website",
+   "keep"
+  ],
+  "vanity": [
+   "/Users/mkolar/Projects/Printed-reg-plates/.claude/worktrees/nifty-merkle-1a8c53/output/states/japan/japan-vanity.jpg",
+   "The Fairlady-themed plates"
+  ],
+  "commercial": [
+   "/Users/mkolar/Projects/Printed-reg-plates/.claude/worktrees/nifty-merkle-1a8c53/output/states/japan-commercial/japan-commercial-random.jpg",
+   "Commercial plates: green with white characters"
+  ],
+  "rental": [
+   "/Users/mkolar/Projects/Printed-reg-plates/.claude/worktrees/nifty-merkle-1a8c53/output/states/japan-rental/japan-rental-random.jpg",
+   "Rental plates: わ"
+  ]
+ },
+ "description": [
+  [
+   "img",
+   "hero"
+  ],
+  [
+   "p",
+   "Period-correct plates a new Fairlady 240Z could have worn in 1971-73, made for the 3D Sets Sakura 240 (Model 17). They are built on the kit's own licence plate part, so they fit the car as is. Two colours, one filament change."
+  ],
+  [
+   "img",
+   "banner"
+  ],
+  [
+   "p",
+   "martincollar.github.io/car-reg-plates/sakura-240/"
+  ],
+  [
+   "h",
+   "What you get"
+  ],
+  [
+   "ul",
+   [
+    "341 plates, 37.5 x 18.75 x 4 mm each",
+    "8 cities: Shinagawa, Yokohama, Adachi, Nerima and Tama (Tokyo), Nagoya, Mie, Gifu",
+    "Private, white with green characters: 160 random, 20 Fairlady-themed (品川 33 さ ・2 40, 24-02, 39-39 ...) and the real 品川 51 む 40-65 the design was measured from",
+    "Commercial, green with white characters: 80",
+    "Rental (わ): 80",
+    "OrcaSlicer / Bambu Studio and PrusaSlicer 3MFs, and every plate as an STL"
+   ]
+  ],
+  [
+   "img",
+   "vanity"
+  ],
+  [
+   "h",
+   "Print settings"
+  ],
+  [
+   "ul",
+   [
+    "PLA, 0.4 mm nozzle, 0.1 mm layers (0.2 mm first layer), thin-wall detection on",
+    "Scale 100 %, face up, no supports",
+    "A 0.2 mm nozzle gives crisper small kanji"
+   ]
+  ],
+  [
+   "h",
+   "Two colours"
+  ],
+  [
+   "ul",
+   [
+    "Easiest: open the 3MF. Colours and the filament change are already set (AMS / MMU3).",
+    "Slicing the STLs yourself: change filament at 3.8 mm",
+    "Private and rental: start white, change to green",
+    "Commercial: start green, change to white"
+   ]
+  ],
+  [
+   "img",
+   "commercial"
+  ],
+  [
+   "h",
+   "About the plates"
+  ],
+  [
+   "ul",
+   [
+    "33 is the class a 2.4 L Fairlady 240Z got: a full-size passenger car",
+    "Kana as issued in 1971-73: private さ / す (Gifu に), commercial あ (Mie い, Gifu う), rental わ",
+    "Short numbers keep the four-digit grid with dots: 240 is ・2 40",
+    "Random numbers skip the digit 4 and the endings 42 and 49"
+   ]
+  ],
+  [
+   "img",
+   "rental"
+  ]
+ ]
+}

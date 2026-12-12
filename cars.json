@@ -1,0 +1,42 @@
+{
+  "_note": "One entry per model car. Each car has its own plate blank, plate templates, site section (html/<id>/) and Printables listing. printables: null hides the Printables buttons until the listing exists.",
+  "doppler": {
+    "name": "3D Sets Doppler Model 23",
+    "short": "Doppler Model 23",
+    "real_car": "Hudson Hornet, 1951–57",
+    "era": "1950s",
+    "headline": "1950s licence plates",
+    "tagline": "1950s replicas from the US, Canada and Cuba, where Hudsons were driven.",
+    "about": "Each design is copied from a real 1950s plate: its layout, lettering, colours and serial format. Pick the original example, a vanity serial about Hudson, the Hornet and 3D printing, or a random serial in the real format.",
+    "product": "https://3dsets.com/product/model-23-doppler-eliminator/",
+    "printables": "https://www.printables.com/model/1903176",
+    "blank": "blanks/Licence_Plate.json",
+    "region_label": "State",
+    "hero": "img/sticker-bomb.jpg",
+    "hero_tall": "img/sticker-bomb-3x4.jpg",
+    "all_image": "img/all-states.jpg",
+    "accent": "#e9b23c",
+    "templates": ["alaska", "alberta", "cuba", "florida", "georgia", "idaho", "illinois", "iowa", "kentucky",
+                  "michigan", "minnesota", "montana", "nebraska", "new-york", "ohio", "ontario", "pennsylvania",
+                  "utah", "wisconsin"]
+  },
+  "sakura-240": {
+    "name": "3D Sets Sakura 240 (Model 17)",
+    "short": "Sakura 240",
+    "real_car": "Nissan Fairlady Z / Datsun 240Z, 1969–73",
+    "era": "1970s",
+    "headline": "1970s Japanese plates",
+    "tagline": "Plates as worn by a new Fairlady 240Z in 1971–73: green on white, class 33, from Tokyo, Nagoya, Mie and Gifu.",
+    "about": "Made from real Shōwa-era plates and the Tokyo registration records: a Fairlady 240Z (2.4 L) registered in 1971–72 got 品川 33 さ, a 2.0 L Fairlady Z got 品川 55. Short numbers keep the four-digit grid, with dots in the empty places: 240 is ・2 40.",
+    "product": "https://3dsets.com/product/model-17-sakura-240/",
+    "printables": null,
+    "blank": "blanks/Sakura240_Licence_Plate.json",
+    "region_label": "City",
+    "series_names": {"random": "Private", "commercial": "Commercial (green plate)", "rental": "Rental (わ)"},
+    "hero": "img/sakura-240-sticker-bomb.jpg",
+    "hero_tall": "img/sakura-240-sticker-bomb-3x4.jpg",
+    "all_image": "img/sakura-240-sticker-bomb-3x4.jpg",
+    "accent": "#6cc28f",
+    "templates": ["japan", "japan-commercial", "japan-rental"]
+  }
+}

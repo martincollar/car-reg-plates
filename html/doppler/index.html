@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse the plates — 1950s licence plates for the 3D Sets Doppler Model 23</title>
+<meta name="description" content="Previews of every 3D-printable plate for the 3D Sets Doppler Model 23: 1950s replicas from the US, Canada and Cuba, where Hudsons were driven.">
+<meta property="og:title" content="1950s licence plates for the 3D Sets Doppler Model 23 — pick yours">
+<meta property="og:description" content="1950s replicas from the US, Canada and Cuba, where Hudsons were driven.">
+<meta property="og:image" content="https://martincollar.github.io/car-reg-plates/img/sticker-bomb.jpg">
+<style>
+  @font-face { font-family: "Saira"; src: url("../fonts/Saira-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+  :root {
+    --bg: #1b1b1d; --panel: #252528; --line: #3a3a3f; --text: #efeee9; --muted: #a3a29c;
+    --accent: #e9b23c; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .band { position: relative; overflow: hidden; background: #222 url("../img/sticker-bomb.jpg") repeat-x; background-size: 1100px auto; animation: drift 90s linear infinite; }
+  .band::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .band.top { background-position: 0 42%; }
+  .band.top::after { background: linear-gradient(90deg, rgba(20,20,22,.88), rgba(20,20,22,.55) 55%, rgba(20,20,22,.8)); }
+  .band.bottom { height: 46px; margin-top: 8px; background-position: 0 70%; animation-direction: reverse; }
+  .band.bottom::after { background: linear-gradient(rgba(27,27,29,1), rgba(27,27,29,.35) 60%, rgba(27,27,29,.2)); }
+  .band .bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+  .home { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 600 20px/1.1 "Saira", system-ui, sans-serif; letter-spacing: .01em; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .home span { color: var(--accent); font-size: 22px; transition: translate .15s; }
+  .home:hover span { translate: -3px 0; }
+  @keyframes drift { to { background-position-x: -1100px; } }
+  .btn.soon { cursor: default; font: 500 14px system-ui, sans-serif; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; background: rgba(20,20,22,.7); }
+  .btn.slim, .btn.soon { padding: 9px 14px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+
+  .picker { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); margin-top: 0; }
+  .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; padding: 14px 0; }
+  .luck { align-self: end; padding: 11px 16px; font-size: 16px; white-space: nowrap; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  select { appearance: none; width: 100%; font: 500 16px system-ui, sans-serif; color: var(--text); background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a3a29c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid var(--line); border-radius: 10px; padding: 11px 38px 11px 14px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+  select:hover { border-color: #55555c; }
+  select:focus-visible, button:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* State picker: a listbox with each state's original plate; the hidden #state select keeps the value */
+  .state-field { position: relative; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .state-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; height: 46px; font: 500 16px system-ui, sans-serif; color: var(--text); text-align: left; text-transform: none; letter-spacing: 0; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a3a29c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid var(--line); border-radius: 10px; padding: 0 38px 0 8px; cursor: pointer; }
+  .state-btn:hover { border-color: #55555c; }
+  .state-btn img { flex: none; width: 56px; height: 28px; object-fit: contain; }
+  .state-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .state-list { position: absolute; top: calc(100% + 6px); left: 0; z-index: 10; display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 4px; width: max-content; max-width: calc(100vw - 40px); max-height: min(70vh, 560px); overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.55); text-transform: none; letter-spacing: 0; overscroll-behavior: contain; animation: pop .14s ease-out; transform-origin: top left; }
+  .state-list[hidden] { display: none; }
+  .state-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; transition: background-color .12s, border-color .12s; }
+  .state-list li:hover, .state-list li.active { background: #2f2f34; }
+  .state-list li.active { border-color: #55555c; }
+  .state-list li[aria-selected="true"] { border-color: var(--accent); }
+  .state-list img { width: 96px; height: 48px; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
+  .state-list .all img { object-fit: cover; border-radius: 4px; filter: none; }
+  .state-list b { display: block; font: 600 16px/1.2 system-ui, sans-serif; color: var(--text); }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 28px; align-items: center; padding: 32px 0; }
+  .plate-big { position: relative; display: grid; place-items: center; min-height: 260px; padding: 28px; background: radial-gradient(120% 90% at 50% 40%, #34343a, #222225); border-radius: var(--radius); }
+  .plate-big img { width: 100%; max-width: 640px; height: auto; filter: drop-shadow(0 14px 22px rgba(0,0,0,.55)); }
+  .nav { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(27,27,29,.8); color: var(--text); font-size: 20px; cursor: pointer; transition: background-color .15s, scale .1s; }
+  .nav:hover { background: #3a3a3f; }
+  .nav:active { scale: .96; }
+  .nav.prev { left: 10px; } .nav.next { right: 10px; }
+  .info h2 { font: 600 clamp(28px, 4vw, 40px)/1.1 "Saira", system-ui, sans-serif; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+  .info .where { color: var(--muted); margin: 0 0 18px; }
+  .info dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 20px; }
+  .info dt { color: var(--muted); }
+  .info dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .info code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); padding: 2px 6px; border-radius: 6px; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { font: 500 15px system-ui, sans-serif; color: #1b1b1d; background: var(--accent); border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; text-decoration: none; transition: filter .15s, scale .1s; }
+  .btn.ghost { color: var(--text); background: var(--panel); border: 1px solid var(--line); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .55; cursor: default; filter: none; scale: 1; }
+  .btn:active { scale: .96; }
+
+  .grid-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
+  .grid-head h3 { font: 600 22px "Saira", system-ui, sans-serif; margin: 0; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; padding-bottom: 48px; }
+  .card { display: grid; gap: 8px; padding: 12px; background: var(--panel); border: 1px solid transparent; border-radius: 12px; cursor: pointer; text-align: left; color: inherit; font: inherit; transition: border-color .15s, background-color .15s, scale .1s; }
+  .card:hover { border-color: #55555c; background: #2b2b2f; }
+  .card:active { scale: .97; }
+  .card[aria-current="true"] { border-color: var(--accent); }
+  .card img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+  .card .s { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .card .t { font-size: 13px; color: var(--muted); }
+  .empty { color: var(--muted); padding: 40px 0; }
+
+  .like { width: min(420px, calc(100vw - 32px)); padding: 24px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+  .like[open] { animation: pop .18s ease-out; }
+  .like::backdrop { background: rgba(10,10,12,.6); backdrop-filter: blur(3px); }
+  .like h2 { font: 600 24px/1.2 "Saira", system-ui, sans-serif; margin: 0 0 8px; }
+  .like p { margin: 0 0 20px; color: var(--muted); text-wrap: pretty; }
+  .like .heart { color: #e5534b; }
+  .like form { display: flex; flex-wrap: wrap; gap: 10px; }
+  @keyframes pop { from { opacity: 0; scale: .96; } }
+
+
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; padding: 20px 0; }
+    /* State | Type on one row (equal halves), Plate | Try my luck on the next */
+    .controls { grid-template-columns: 3fr 1fr 1fr 3fr; }
+    .controls label:nth-of-type(1) { grid-column: 1 / 3; }
+    .controls label:nth-of-type(2) { grid-column: 3 / 5; }
+    .controls label:nth-of-type(3) { grid-column: 1 / 4; }
+    .luck { padding: 11px 10px; }
+    .state-list { grid-template-columns: minmax(0, 1fr); width: calc(100vw - 40px); }
+  }
+  @media (max-width: 520px) {
+    .home { font-size: 17px; } .btn.slim { font-size: 14px; }
+    .state-btn { gap: 7px; padding: 0 28px 0 6px; background-position: right 10px center; }
+    .state-btn img { width: 40px; height: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="band top">
+  <div class="wrap bar">
+    <a class="home" href="../" title="All cars"><span aria-hidden="true">←</span> Doppler Model 23 · 1950s licence plates</a>
+    <a class="btn slim" href="https://www.printables.com/model/1903176" target="_blank" rel="noopener">Download on Printables <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<div class="picker">
+  <div class="wrap controls">
+    <label class="state-field"><span id="state-label">State</span>
+      <button type="button" class="state-btn" id="state-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="state-list" aria-labelledby="state-label state-btn-text">
+        <img alt="" width="56" height="28"><span id="state-btn-text"></span>
+      </button>
+      <ul class="state-list" id="state-list" role="listbox" aria-labelledby="state-label" tabindex="-1" hidden></ul>
+      <select id="state" class="visually-hidden" tabindex="-1" aria-hidden="true"></select>
+    </label>
+    <label>Type <select id="series"></select></label>
+    <label>Plate <select id="plate"></select></label>
+    <button class="btn luck" id="luck" title="Show a random plate">Try my luck</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="stage" aria-live="polite">
+    <div class="plate-big">
+      <button class="nav prev" id="prev" aria-label="Previous plate">‹</button>
+      <img id="big" alt="">
+      <button class="nav next" id="next" aria-label="Next plate">›</button>
+    </div>
+    <div class="info">
+      <h2 id="serial"></h2>
+      <p class="where" id="where"></p>
+      <dl id="facts"></dl>
+      <div class="actions">
+        <button class="btn" id="stl">Download STL</button>
+        <button class="btn ghost" id="copy">Copy link</button>
+        <a class="btn ghost" id="svg" download>SVG</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-head">
+    <h3 id="grid-title"></h3>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="band bottom" aria-hidden="true"></div>
+
+<dialog class="like" id="like" aria-labelledby="like-title">
+  <h2 id="like-title">Your STL is downloading</h2>
+  <p>If the plates are useful, a <span class="heart" aria-hidden="true">♥</span> like on Printables helps other modellers find them.</p>
+  <form method="dialog">
+    <a class="btn" id="like-go" href="https://www.printables.com/model/1903176" target="_blank" rel="noopener">Like on Printables ↗</a>
+    <button class="btn ghost" value="later">Maybe later</button>
+  </form>
+</dialog>
+
+
+<script>window.CAR = {"id": "doppler", "printables": "https://www.printables.com/model/1903176", "region_label": "State", "all_image": "../img/all-states.jpg"};</script>
+<script src="data.js?v=f25d496d28"></script>
+<script>
+(() => {
+  const { series: SERIES, states: STATES } = window.PLATES;
+  const ALL = "all";
+  const $ = (id) => document.getElementById(id);
+  const ui = { state: $("state"), series: $("series"), plate: $("plate"), big: $("big"), grid: $("grid") };
+
+  const plates = STATES.flatMap((s) => s.plates.map((p) => ({ ...p, state: s })));
+  const byKey = new Map(plates.map((p) => [`${p.state.id}/${p.file}`, p]));
+  const keyOf = (p) => `${p.state.id}/${p.file}`;
+  const dirOf = (p) => p.dir ?? p.state.dir ?? p.state.id;   // regions split from one template share its folder
+  const src = (p) => `plates/${dirOf(p)}/${p.file}.svg`;
+  const typeName = (p) => SERIES[p.series] ?? p.series;
+  const nameOf = (p) => p.label ?? p.serial;   // e.g. 品川 33 さ ・2 40 on Japanese plates
+  const option = (value, text) => Object.assign(document.createElement("option"), { value, textContent: text });
+
+  ui.state.append(option(ALL, `All (${STATES.length})`), ...STATES.map((s) => option(s.id, `${s.name} ${s.year}`)));
+  ui.series.append(option(ALL, "All types"), ...Object.entries(SERIES).map(([k, v]) => option(k, v)));
+
+  // State picker: a listbox showing each state's original example plate. It drives the hidden
+  // #state select, so the rest of the page only ever reads ui.state.value.
+  const picker = { btn: $("state-btn"), list: $("state-list") };
+  const sampleOf = (s) => s.plates.find((p) => p.series === "sample") ?? s.plates.find((p) => p.series === "random") ?? s.plates[0];
+  const previewOf = (id) => {
+    const s = STATES.find((st) => st.id === id);
+    return s ? src({ ...sampleOf(s), state: s }) : window.CAR.all_image;
+  };
+  const stateEntries = [
+    { id: ALL, name: `All (${STATES.length})` },
+    ...STATES.map((s) => ({ id: s.id, name: s.name })),
+  ];
+  picker.list.replaceChildren(...stateEntries.map((e) => {
+    const li = document.createElement("li");
+    li.id = `state-opt-${e.id}`;
+    li.role = "option";
+    li.dataset.id = e.id;
+    if (e.id === ALL) li.className = "all";
+    li.innerHTML = `<img alt="" width="96" height="48" decoding="async"><b></b>`;
+    li.querySelector("img").dataset.src = previewOf(e.id);
+    li.querySelector("b").textContent = e.name;
+    return li;
+  }));
+  const options = [...picker.list.children];
+  let activeIndex = 0;
+
+  const syncStatePicker = () => {
+    const entry = stateEntries.find((e) => e.id === ui.state.value);
+    picker.btn.querySelector("img").src = previewOf(entry.id);
+    $("state-btn-text").textContent = entry.name;
+    options.forEach((li) => li.setAttribute("aria-selected", String(li.dataset.id === entry.id)));
+  };
+  const setActive = (i) => {
+    activeIndex = (i + options.length) % options.length;
+    options.forEach((li, j) => li.classList.toggle("active", j === activeIndex));
+    picker.list.setAttribute("aria-activedescendant", options[activeIndex].id);
+    options[activeIndex].scrollIntoView({ block: "nearest" });
+  };
+  const isOpen = () => !picker.list.hidden;
+  const openPicker = () => {
+    options.forEach((li) => { const img = li.querySelector("img"); if (!img.src) img.src = img.dataset.src; });
+    picker.list.hidden = false;
+    picker.btn.setAttribute("aria-expanded", "true");
+    setActive(Math.max(0, options.findIndex((li) => li.dataset.id === ui.state.value)));
+    picker.list.focus({ preventScroll: true });
+  };
+  const closePicker = ({ focus = true } = {}) => {
+    if (!isOpen()) return;
+    picker.list.hidden = true;
+    picker.btn.setAttribute("aria-expanded", "false");
+    if (focus) picker.btn.focus();
+  };
+  const choose = (i) => {
+    const id = options[i].dataset.id;
+    closePicker();
+    if (ui.state.value === id) return;
+    ui.state.value = id;
+    ui.state.dispatchEvent(new Event("change"));
+  };
+
+  picker.btn.addEventListener("click", () => (isOpen() ? closePicker() : openPicker()));
+  picker.btn.addEventListener("keydown", (e) => {
+    if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); openPicker(); }
+  });
+  picker.list.addEventListener("click", (e) => {
+    e.preventDefault(); // inside the <label>: don't let the click re-trigger the button
+    const li = e.target.closest("li");
+    if (li) choose(options.indexOf(li));
+  });
+  picker.list.addEventListener("mousemove", (e) => {
+    const li = e.target.closest("li");
+    if (li && options.indexOf(li) !== activeIndex) setActive(options.indexOf(li));
+  });
+  picker.list.addEventListener("keydown", (e) => {
+    const keys = {
+      ArrowDown: () => setActive(activeIndex + 1),
+      ArrowUp: () => setActive(activeIndex - 1),
+      Home: () => setActive(0),
+      End: () => setActive(options.length - 1),
+      Enter: () => choose(activeIndex),
+      " ": () => choose(activeIndex),
+      Escape: () => closePicker(),
+      Tab: () => closePicker(),
+    };
+    if (keys[e.key]) {
+      if (e.key !== "Tab") e.preventDefault();
+      keys[e.key]();
+      return;
+    }
+    // Type a letter to jump to the next state starting with it.
+    if (e.key.length === 1 && /\S/.test(e.key)) {
+      const ch = e.key.toLowerCase();
+      for (let k = 1; k <= options.length; k++) {
+        const j = (activeIndex + k) % options.length;
+        if (options[j].dataset.id !== ALL && stateEntries[j].name.toLowerCase().startsWith(ch)) { setActive(j); break; }
+      }
+    }
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (isOpen() && !e.target.closest(".state-field")) closePicker({ focus: false });
+  });
+
+  let list = [];
+  let current = null;
+
+  const filtered = () => plates.filter((p) =>
+    (ui.state.value === ALL || p.state.id === ui.state.value) &&
+    (ui.series.value === ALL || p.series === ui.series.value));
+
+  const refreshList = (keep, { replace = true } = {}) => {
+    list = filtered();
+    const allStates = ui.state.value === ALL;
+    ui.plate.replaceChildren(...list.map((p) =>
+      option(keyOf(p), allStates ? `${nameOf(p)} · ${p.state.name}` : `${nameOf(p)} · ${typeName(p)}`)));
+    const stateName = allStates ? "All plates" : STATES.find((s) => s.id === ui.state.value).name;
+    $("grid-title").textContent = ui.series.value === ALL ? stateName : `${stateName} · ${SERIES[ui.series.value]}`;
+    $("count").textContent = `${list.length} plate${list.length === 1 ? "" : "s"}`;
+    syncStatePicker();
+    renderGrid();
+    show(list.includes(keep) ? keep : list[0], { replace });
+  };
+
+  const renderGrid = () => {
+    if (!list.length) {
+      ui.grid.replaceChildren(Object.assign(document.createElement("p"), { className: "empty", textContent: `No plates of this type for this ${window.CAR.region_label.toLowerCase()}.` }));
+      return;
+    }
+    const allStates = ui.state.value === ALL;
+    ui.grid.replaceChildren(...list.map((p) => {
+      const card = document.createElement("button");
+      card.className = "card";
+      card.dataset.key = keyOf(p);
+      card.innerHTML = `<img loading="lazy" decoding="async" width="380" height="190" alt=""><span class="s"></span><span class="t"></span>`;
+      card.querySelector("img").src = src(p);
+      card.querySelector(".s").textContent = nameOf(p);
+      card.querySelector(".t").textContent = allStates ? `${p.state.name} · ${typeName(p)}` : typeName(p);
+      card.addEventListener("click", () => { show(p); window.scrollTo({ top: $("big").closest("section").offsetTop - 90, behavior: "smooth" }); });
+      return card;
+    }));
+  };
+
+  const show = (p, { replace = false } = {}) => {
+    current = p ?? null;
+    document.querySelectorAll(".card[aria-current]").forEach((c) => c.removeAttribute("aria-current"));
+    if (!p) { ui.big.removeAttribute("src"); $("serial").textContent = "—"; $("where").textContent = ""; $("facts").replaceChildren(); return; }
+    ui.plate.value = keyOf(p);
+    ui.grid.querySelector(`[data-key="${CSS.escape(keyOf(p))}"]`)?.setAttribute("aria-current", "true");
+    ui.big.src = src(p);
+    ui.big.alt = `${p.state.name} ${p.state.year} plate ${nameOf(p)}`;
+    $("serial").textContent = nameOf(p);
+    $("where").textContent = `${p.state.name} ${p.state.year} · ${typeName(p)}`;
+    const c = p.colors ?? p.state.colors;   // Japanese commercial plates: green with white characters
+    const facts = [
+      ["Format", p.state.format],
+      ...(p.county ? [["County", p.county]] : []),
+      ...(p.note ? [["About", p.note]] : []),
+      ["Colours", `<span class="swatch" style="background:${c.background}"></span>${c.background} &nbsp;<span class="swatch" style="background:${c.ink}"></span>${c.ink}`],
+      ["STL file", `<code>${p.file}.stl</code>`],
+    ];
+    $("facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    $("svg").href = src(p);
+    $("svg").download = `${p.file}.svg`;
+    $("stl").disabled = !p.stl;
+    $("stl").textContent = p.stl ? "Download STL" : window.CAR.printables ? "STL on Printables" : "STL coming soon";
+    const hash = `#${keyOf(p)}`;
+    if (location.hash !== hash) history[replace ? "replaceState" : "pushState"](null, "", hash);
+  };
+
+  // Every plate STL is the shared blank followed by the plate's raised text (see src/build_site.py):
+  // stl/blank.gz + stl/<state>/<file>.gz, joined back into one binary STL here.
+  const gunzip = async (url) => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${url}: ${res.status}`);
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes; // already decoded by the server
+    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+  };
+  let blankPart = null;
+  const plateStl = async (p) => {
+    blankPart ??= gunzip("stl/blank.gz").catch((e) => { blankPart = null; throw e; });
+    const [blank, text] = await Promise.all([blankPart, gunzip(`stl/${dirOf(p)}/${p.file}.gz`)]);
+    const header = new Uint8Array(84);
+    new TextEncoder().encodeInto(`${p.state.name} ${p.state.year} plate ${p.file}`.slice(0, 80), header);
+    new DataView(header.buffer).setUint32(80, (blank.length + text.length) / 50, true);
+    return new Blob([header, blank, text], { type: "model/stl" });
+  };
+  const save = (blob, name) => {
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+  // After an STL or SVG download, ask for a like on Printables until the visitor has clicked through once.
+  const LIKED = "liked-on-printables";
+  const likeDialog = $("like");
+  const askForLike = (kind) => {
+    if (!likeDialog) return;
+    try { if (localStorage.getItem(LIKED)) return; } catch {}
+    $("like-title").textContent = `Your ${kind} is downloading`;
+    if (!likeDialog.open) likeDialog.showModal();
+  };
+  // The SVG link downloads natively; open the dialog once the click has started it.
+  $("svg").addEventListener("click", () => setTimeout(() => askForLike("SVG"), 0));
+  $("like-go")?.addEventListener("click", () => {
+    try { localStorage.setItem(LIKED, "1"); } catch {}
+    likeDialog.close();
+  });
+  likeDialog?.addEventListener("click", (e) => { if (e.target === likeDialog) likeDialog.close(); });
+
+  $("stl").addEventListener("click", async (e) => {
+    const p = current;
+    if (!p?.stl) return;
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = "Preparing…";
+    try {
+      save(await plateStl(p), `${p.file}.stl`);
+      btn.textContent = "Downloaded";
+      askForLike("STL");
+    } catch (err) {
+      console.error(err);
+      btn.textContent = "Download failed";
+    }
+    setTimeout(() => { if (current === p) { btn.disabled = false; btn.textContent = "Download STL"; } }, 1500);
+  });
+
+  const step = (d) => {
+    if (!list.length) return;
+    const i = list.indexOf(current);
+    show(list[(i + d + list.length) % list.length]);
+  };
+
+  // Show any plate: switch the State filter to its state and clear a Type filter that would hide it.
+  const jumpTo = (p, { replace = true } = {}) => {
+    ui.state.value = p.state.id;
+    if (ui.series.value !== ALL && ui.series.value !== p.series) ui.series.value = ALL;
+    refreshList(p, { replace });
+  };
+
+  const fromHash = () => {
+    const p = byKey.get(decodeURIComponent(location.hash.slice(1)));
+    if (!p) return false;
+    jumpTo(p);
+    return true;
+  };
+
+  // Uniform over the vanity and random plates (never an original example), with real
+  // randomness; never the plate already on screen.
+  const luckPool = plates.filter((p) => p.series !== "sample");
+  const randomPlate = () => {
+    const pool = luckPool.length > 1 ? luckPool.filter((p) => p !== current) : luckPool;
+    return pool[crypto.getRandomValues(new Uint32Array(1))[0] % pool.length];
+  };
+
+  ui.state.addEventListener("change", () => refreshList(current));
+  ui.series.addEventListener("change", () => refreshList(current));
+  ui.plate.addEventListener("change", () => show(byKey.get(ui.plate.value)));
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("luck").addEventListener("click", () => {
+    jumpTo(randomPlate(), { replace: false });
+    if (window.scrollY > $("big").closest("section").offsetTop) window.scrollTo({ top: $("big").closest("section").offsetTop - 90, behavior: "smooth" });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("select, .state-btn, .state-list")) return;
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+  $("copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Copy failed"; }
+    setTimeout(() => { e.target.textContent = "Copy link"; }, 1500);
+  });
+  window.addEventListener("popstate", fromHash);
+
+  // No plate in the link: open on a random one.
+  if (!fromHash()) jumpTo(randomPlate());
+})();
+</script>
+</body>
+</html>

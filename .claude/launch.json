@@ -28,8 +28,26 @@
     {
       "name": "site-3",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8756", "--directory", "html"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8756",
+        "--directory",
+        "html"
+      ],
       "port": 8756
+    },
+    {
+      "name": "listing",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8757",
+        "--directory",
+        "output"
+      ],
+      "port": 8757
     }
   ]
 }

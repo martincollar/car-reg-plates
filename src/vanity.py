@@ -25,7 +25,7 @@ from shapely.geometry import MultiPolygon
 from svgelements import SVG, Path as SvgPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plate_engine import ROOT, build_svg  # noqa: E402
+from plate_engine import ROOT, build_svg, load_template  # noqa: E402
 from make_stl import path_geometry  # noqa: E402
 from generate import random_serial  # noqa: E402
 
@@ -92,11 +92,12 @@ def sheet(items, title, out, cols=5):
     d = ImageDraw.Draw(img)
     f_title = ImageFont.truetype(str(ROOT / "fonts" / "Saira-SemiBold.ttf"), 26)
     f_label = ImageFont.truetype(str(ROOT / "fonts" / "Saira-SemiBold.ttf"), 16)
+    f_label_jp = ImageFont.truetype(str(ROOT / "fonts" / "ZenKakuGothicNew-Bold-plate.ttf"), 16)  # kanji / kana labels
     d.text((pad, 8), title, fill="#222222", font=f_title)
     for i, (label, im) in enumerate(items):
         x = pad + (i % cols) * (w + pad)
         y = title_h + (i // cols) * (h + label_h + pad)
-        d.text((x, y), label, fill="#333333", font=f_label)
+        d.text((x, y), label, fill="#333333", font=f_label_jp if any(ord(c) > 0x2FFF for c in label) else f_label)
         img.paste(im, (x, y + label_h))
     img.save(out, quality=75)
 
@@ -129,7 +130,7 @@ def main():
     names = args.states or sorted(p.stem for p in (ROOT / "templates").glob("*.json"))
     result = {}
     for name in names:
-        tpl = json.loads((ROOT / "templates" / f"{name}.json").read_text())
+        tpl = load_template(name)
         n = slots(tpl["serial_format"])
         # styled spellings as written first, then fewer extra swaps, then keyword list order
         chosen = sorted((v for v in pool if len(v) == n), key=lambda v: (pool[v], v))
@@ -145,7 +146,7 @@ def main():
     if args.random:
         rng = random.Random(args.seed)
         for name in names:
-            tpl = json.loads((ROOT / "templates" / f"{name}.json").read_text())
+            tpl = load_template(name)
             seen = []
             while len(seen) < args.random:
                 s = random_serial(tpl["serial_format"], rng)
@@ -163,7 +164,7 @@ def main():
         out_dir = ROOT / "output" / kind
         out_dir.mkdir(parents=True, exist_ok=True)
         for name, serials in lists.items():
-            tpl = json.loads((ROOT / "templates" / f"{name}.json").read_text())
+            tpl = load_template(name)
             bg, ink = tpl["colors"]["background"], tpl["colors"]["ink"]
             rng = random.Random(name)
             pages = max(1, (len(serials) + args.per_sheet - 1) // args.per_sheet)
