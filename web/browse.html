@@ -394,19 +394,16 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   };
-  // After an STL or SVG download, ask for a like on Printables until the visitor has clicked through once.
-  const LIKED = "liked-on-printables";
+  // After an STL or SVG download, ask for a like on Printables on every download.
   const likeDialog = $("like");
   const askForLike = (kind) => {
     if (!likeDialog) return;
-    try { if (localStorage.getItem(LIKED)) return; } catch {}
     $("like-title").textContent = `Your ${kind} is downloading`;
     if (!likeDialog.open) likeDialog.showModal();
   };
   // The SVG link downloads natively; open the dialog once the click has started it.
   $("svg").addEventListener("click", () => setTimeout(() => askForLike("SVG"), 0));
   $("like-go")?.addEventListener("click", () => {
-    try { localStorage.setItem(LIKED, "1"); } catch {}
     likeDialog.close();
   });
   likeDialog?.addEventListener("click", (e) => { if (e.target === likeDialog) likeDialog.close(); });
