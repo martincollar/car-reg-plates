@@ -27,8 +27,9 @@ CANVASES = {"sticker-bomb-facebook.jpg": (3600, 1885), "sticker-bomb-printables-
 # (template, serial or file) always on top, fully visible, per car (cars.json)
 HEROES = {
     "doppler": [("iowa", "H0R-N3T"), ("nebraska", "3D-S3TS"), ("florida", "D0PPL3R"), ("illinois", "51HHMD")],  # Martin's H0R-N3T, 3D Sets, Doppler, 51HHMD
+    # Sakura heroes: 4-digit plates only, no short dotted 3-digit numbers as the main image
     "sakura-240": [("japan", "japan-random-shinagawa33sa-6501"), ("japan-commercial", "japan-commercial-commercial-yokohama33a-1317"),
-                   ("japan", "japan-random-adachi33sa-306"), ("japan-rental", "japan-rental-rental-nagoya33wa-266")],
+                   ("japan", "japan-random-adachi33sa-2265"), ("japan-rental", "japan-rental-rental-nagoya33wa-2210")],
 }
 # Sakura 240: random plates only (private, commercial, rental), no vanity plates and no original example
 ONLY_RANDOM = {"sakura-240": ("random", "commercial", "rental")
